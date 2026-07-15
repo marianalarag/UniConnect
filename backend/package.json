@@ -1,0 +1,16 @@
+{
+  "name": "uniconnect-backend",
+  "version": "1.0.0",
+  "description": "API REST de UniConnect con Express y MySQL",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0"
+  }
+}

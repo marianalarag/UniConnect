@@ -1,0 +1,5 @@
+node_modules/
+dist/
+mysql-data/
+.env
+npm-debug.log*

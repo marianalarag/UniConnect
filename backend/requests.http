@@ -1,0 +1,79 @@
+@baseUrl = http://localhost:4000/api
+@usuarioA = 1
+@usuarioB = 3
+
+### Salud
+GET {{baseUrl}}/health
+
+### Obtener perfil
+GET {{baseUrl}}/usuarios/{{usuarioA}}
+
+### Actualizar perfil
+PUT {{baseUrl}}/usuarios/{{usuarioA}}
+Content-Type: application/json
+
+{
+  "nombre": "Mariana Lara",
+  "carrera": "Ingenieria en Software",
+  "generacion": "2024",
+  "bio": "Frontend developer interesada en productos educativos.",
+  "habilidades": "React, CSS, UX, JavaScript"
+}
+
+### Buscar perfiles por carrera y habilidad
+GET {{baseUrl}}/usuarios/buscar?carrera=Ingenieria&habilidad=SQL&excluir={{usuarioA}}
+
+### Crear solicitud de conexion
+POST {{baseUrl}}/conexiones
+Content-Type: application/json
+
+{
+  "usuario_id": 3,
+  "conectado_id": 2
+}
+
+### Solicitudes pendientes recibidas
+GET {{baseUrl}}/conexiones/pendientes/2
+
+### Aceptar o rechazar solicitud
+PATCH {{baseUrl}}/conexiones/3
+Content-Type: application/json
+
+{
+  "estado": "aceptada"
+}
+
+### Conexiones aceptadas
+GET {{baseUrl}}/usuarios/{{usuarioA}}/conexiones
+
+### Crear publicacion
+POST {{baseUrl}}/publicaciones
+Content-Type: application/json
+
+{
+  "usuario_id": 1,
+  "contenido": "Estoy probando el flujo completo de UniConnect."
+}
+
+### Feed visible para usuario
+GET {{baseUrl}}/feed/{{usuarioA}}
+
+### Toggle like
+POST {{baseUrl}}/publicaciones/1/like
+Content-Type: application/json
+
+{
+  "usuario_id": 1
+}
+
+### Crear comentario
+POST {{baseUrl}}/publicaciones/1/comentarios
+Content-Type: application/json
+
+{
+  "usuario_id": 1,
+  "contenido": "Comentario de prueba desde Thunder Client."
+}
+
+### Listar comentarios
+GET {{baseUrl}}/publicaciones/1/comentarios
